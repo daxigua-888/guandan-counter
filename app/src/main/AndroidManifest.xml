@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 悬浮窗 -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- 前台服务（录屏） -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <!-- 通知（Android 13+） -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 12-09 用户令：全部监控已移除（ExitMonitor 崩溃/心跳/脉冲/会话记录 + :guard 守护进程），
+         与手机管家三项设置冲突，不再写任何监控文件、不再起任何后台活动。 -->
+
+    <!--
+      v2.0.1：MainActivity **锁定横屏**。旧注释「跟随系统朝向才能保证 ROI 一致」是错的：
+      三家出牌 ROI 全部按横屏 2400×1080 归一化标定，用户却在竖屏 App 首页点「开始」，
+      MediaProjection 的 VirtualDisplay 就被固定成 1080×2400（真机日志实证），
+      切回横屏游戏后识别框全部错位、命中恒 0。锁定横屏后虚拟屏从诞生起即横屏，
+      与游戏画面、ROI 三者同坐标系；ScreenCapturer.ensureSize() 作为旋转兜底保留。
+    -->
+    <application
+        android:allowBackup="true"
+        android:icon="@android:drawable/ic_menu_view"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.GuandanCounter">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".TemplateCaptureActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".RoiActivity"
+            android:exported="false"
+            android:theme="@style/Theme.GuandanCounter.Translucent" />
+
+        <service
+            android:name=".FloatingService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+
+    </application>
+
+</manifest>

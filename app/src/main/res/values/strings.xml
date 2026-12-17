@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">记牌器·掼蛋/斗地主</string>
+    <string name="start_overlay">开始</string>
+    <string name="capture_templates">采集/补齐牌面模板</string>
+    <string name="set_roi">设置识别区域</string>
+    <string name="reset">重置本局</string>
+    <string name="hint_overlay">需先授予「显示在其他应用上层」与「录屏」权限。</string>
+</resources>

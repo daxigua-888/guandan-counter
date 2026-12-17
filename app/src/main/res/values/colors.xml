@@ -1,0 +1,9 @@
+<resources>
+    <color name="bg">#0b1a2b</color>
+    <color name="tile">#16263b</color>
+    <color name="tile_border">#27425f</color>
+    <color name="gold">#f5c542</color>
+    <color name="red">#e74c3c</color>
+    <color name="text">#e8eef5</color>
+    <color name="sub">#8aa2bd</color>
+</resources>

@@ -1,0 +1,38 @@
+pluginManagement {
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/central' }
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    // 某些镜像没有 plugin marker，直接映射到真实 artifact，绕过 marker 解析失败。
+    resolutionStrategy {
+        eachPlugin {
+            def pid = requested.id.id
+            if (pid == 'org.jetbrains.kotlin.android' || pid == 'org.jetbrains.kotlin.jvm' || pid == 'org.jetbrains.kotlin') {
+                def v = requested.version
+                if (v == null || v.toString().isEmpty() || v.toString() == 'null') v = '1.9.22'
+                useModule("org.jetbrains.kotlin:kotlin-gradle-plugin:${v}")
+            }
+            if (pid == 'com.android.application' || pid == 'com.android.library') {
+                def v = requested.version
+                if (v == null || v.toString().isEmpty() || v.toString() == 'null') v = '8.2.2'
+                useModule("com.android.tools.build:gradle:${v}")
+            }
+        }
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/central' }
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "GuandanCounter"
+include(":app")
