@@ -1342,13 +1342,14 @@ class FloatingService : Service() {
                     }
                 } else if (cur >= 0 && vanishFrames[i] >= 2 &&
                            vanishNeed[i] in 1..8 && vanishNeed[i]!! > cur) {
-                    // 断流恢复：小值 cur 是框内残留误读，真值是最后 P 张一次出完。
-                    // 用缓存的断口整帧替换伪 Δ（need = P，target = 0）。
-                    if (vanishShot[i] != null &&
-                        vanishShot[i]!!.labels.size == vanishNeed[i]) {
-                        finishNow[i] = true
-                        realDelta[i] = vanishNeed[i]!!
-                    }
+                    // 🔴 12-18 修复（断流恢复假末手覆盖，20261217_182007 f521 漏 K♠）：
+                    //   原在此处用 vanishShot 认满 P 张就把 realDelta 覆盖成末手全出
+                    //   (need=P, target=0)。但 11-25 起三家末手统一走绿桌布(rankBadge)，
+                    //   1571 行 greenOnlySeat=true 使 1574 的 finishNow 入库分支恒不触发
+                    //   ——这条覆盖早已不贡献任何入库，只会在"断流后正常扣少量牌"时把
+                    //   切格数从真值 Δ=need-cur 污染成 P（本例 6→5 却切 6 格→白框围栏
+                    //   整手舍弃→K♠ 漏记）。全库 157 局 A/B 仅此 1 帧差异、零回退。
+                    //   故去掉覆盖：realDelta 保持上方 1331-1334 算出的真 Δ=need-cur。
                     vanishFrames[i] = 0
                     vanishNeed[i] = -1
                 } else if (cur >= 0) {

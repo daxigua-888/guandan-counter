@@ -208,7 +208,7 @@ app/src/main/assets/templates/          15 个内置牌面模板
 
 ### 8.2 编译（三选一）
 
-当前版本 `versionCode 148 / versionName 2.90.0-v2dgate`，`minSdk 24 / targetSdk 34`，Gradle 8.2 / AGP 8.2.2 / Kotlin 1.9.22。构建仓库已配阿里云镜像，首次编译需联网下载依赖。
+当前版本 `versionCode 149 / versionName 2.91.0-vanishfix`，`minSdk 24 / targetSdk 34`，Gradle 8.2 / AGP 8.2.2 / Kotlin 1.9.22。构建仓库已配阿里云镜像，首次编译需联网下载依赖。
 
 - **A. Android Studio（最省事，推荐他人用）**：打开本目录（含 `settings.gradle`）→ Sync → `Build → Build APK(s)`。Studio 会自动生成本地 SDK 配置，不用管 `local.properties`。
 - **B. 命令行**：装 JDK 17 + Android SDK（API 34），设置 `JAVA_HOME` 和 `ANDROID_HOME`，然后 `./gradlew assembleDebug`（Windows 用 `gradlew.bat`）。成品在 `app/build/outputs/apk/debug/app-debug.apk`。

@@ -11,8 +11,8 @@ android {
         applicationId 'com.guandan.counter'
         minSdk 24
         targetSdk 34
-        versionCode 148
-        versionName '2.90.0-v2dgate'
+        versionCode 149
+        versionName '2.91.0-vanishfix'
     }
 
     buildTypes {
